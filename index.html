@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Preserves HTTP Referer on cross-origin embeds so YouTube can verify the embedder origin -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>VPN Media</title>
+
+  <meta
+    name="description"
+    content="VPN Media creates high-retention reels, commercial shoots, wedding films, and digital growth campaigns for brands."
+  />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./vpn_logo.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./vpn_logo.png" />
+  <link rel="apple-touch-icon" href="./vpn_logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "VPN Media",
+    "url": "https://vpnmedia.in/",
+    "logo": "https://vpnmedia.in/vpn_logo.png"
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F8FAFC;
+      --text-primary: #09090B;
+      --accent-start: #4F46E5;
+      --accent-end: #7C3AED;
+      --whatsapp-green: #25D366;
+      --whatsapp-hover: #128C7E;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-gradient-brand {
+      background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+    }
+
+    /* Floating WhatsApp button: hover-only "Chat on WhatsApp" label */
+    .wa-tooltip {
+      opacity: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .wa-wrapper:hover .wa-tooltip,
+    .wa-wrapper:focus-within .wa-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @keyframes waPulse {
+      0%, 100% {
+        box-shadow: 0 10px 24px -4px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.35);
+      }
+      50% {
+        box-shadow: 0 14px 28px -4px rgba(37, 211, 102, 0.55), 0 0 0 10px rgba(37, 211, 102, 0);
+      }
+    }
+
+    .wa-btn {
+      background-color: var(--whatsapp-green);
+      animation: waPulse 2.6s infinite;
+    }
+
+    .wa-btn:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    /* Cursor-tracking spotlight on service cards */
+    .service-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(79, 70, 229, 0.11),
+        rgba(124, 58, 237, 0.05) 45%,
+        transparent 75%
+      );
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#09090B] antialiased selection:bg-indigo-100 selection:text-[#4F46E5]">
+
+  <!-- =========================================================
+       1. STICKY WHITE GLASSMORPHIC NAVBAR
+       ========================================================= -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-shadow">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <!-- <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-gradient-brand text-white font-display font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          VPN
+        </span>
+        <span class="font-display font-bold text-xl tracking-tight text-[#09090B]">
+          VPN <span class="text-gradient">MEDIA</span>
+        </span>
+      </a> -->
+      <a href="#top" class="flex items-center gap-2 group focus:outline-none">
+        <div class="h-11 w-20 flex items-center justify-center overflow-hidden">
+          <img 
+            src="./vpn_logo.png" 
+            alt="VPN Media Logo" 
+            class="w-full h-full object-contain scale-125 mix-blend-multiply group-hover:scale-135 transition-transform duration-300" 
+          />
+        </div>
+        <span class="font-display font-bold text-xl tracking-tight text-[#09090B]">
+          VPN <span class="text-gradient">MEDIA</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+        <a href="#work" class="hover:text-[#4F46E5] transition-colors">Work</a>
+        <a href="#services" class="hover:text-[#4F46E5] transition-colors">Services</a>
+        <a href="#about" class="hover:text-[#4F46E5] transition-colors">About</a>
+      </nav>
+
+      <!-- CTA Button & Mobile Menu Trigger -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-brand shadow-md shadow-indigo-500/20 hover:opacity-95 transition"
+        >
+          Book a Call
+        </a>
+
+        <button
+          id="mobileMenuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="md:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-[#09090B] hover:bg-slate-50 transition"
+        >
+          <span id="mobileMenuIcon" class="text-lg font-bold leading-none">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden bg-white border-t border-slate-200 px-5 py-4 space-y-2.5">
+      <a href="#work" class="drawer-link block py-2 text-sm font-semibold text-slate-800 hover:text-[#4F46E5]">Work</a>
+      <a href="#services" class="drawer-link block py-2 text-sm font-semibold text-slate-800 hover:text-[#4F46E5]">Services</a>
+      <a href="#about" class="drawer-link block py-2 text-sm font-semibold text-slate-800 hover:text-[#4F46E5]">About</a>
+      <a
+        href="#contact"
+        class="drawer-link mt-2 w-full inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-brand"
+      >
+        Book a Call
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. FULL-BLEED HERO SECTION WITH WELCOME VIDEO / GIF STAGE
+       ========================================================= -->
+  <section id="top" class="relative min-h-[90vh] flex items-center overflow-hidden bg-slate-100">
+    <!-- TODO: REPLACE WITH CLIENT WELCOME VIDEO (.mp4) OR GIF (.gif) -->
+    <video
+      id="heroBgVideo"
+      class="absolute inset-0 w-full h-full object-cover"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1800&q=80"
+    >
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4" />
+    </video>
+    <!-- Optional GIF fallback example (uncomment if client supplies a .gif instead of .mp4):
+    <img src="./assets/welcome-intro.gif" alt="VPN Media Welcome Reel" class="absolute inset-0 w-full h-full object-cover" />
+    -->
+
+    <!-- Soft Light Veil for Crisp Readability -->
+    <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-indigo-950/20"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 w-full">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <!-- Crisp White Glass Overlay Card -->
+        <div class="max-w-2xl bg-white/90 backdrop-blur-xl border border-slate-200/90 rounded-3xl p-7 sm:p-10 shadow-xl shadow-slate-900/5">
+          <div class="hero-anim inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-semibold tracking-wider uppercase text-[#4F46E5] mb-5">
+            <span class="w-2 h-2 rounded-full bg-[#7C3AED] animate-pulse"></span>
+            VPN Media • Video, Photo &amp; Growth
+          </div>
+
+          <h1 class="hero-anim font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06] text-[#09090B]">
+            Visuals That Sell. <span class="text-gradient">Growth That Scales.</span>
+          </h1>
+
+          <p class="hero-anim mt-4 text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+            High-retention reels, commercial shoots, and performance campaigns built for Jewellery, Food, Albums and Bikes.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="hero-anim mt-7 flex flex-wrap items-center gap-3.5">
+            <button
+              id="watchShowreelBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-brand shadow-lg shadow-indigo-500/25 hover:opacity-95 transition"
+            >
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span>Watch Showreel</span>
+            </button>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-[#09090B] bg-white border border-slate-300 hover:border-[#4F46E5] hover:text-[#4F46E5] transition"
+            >
+              <span>Book a Call</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Animated Metrics Bar -->
+          <div class="hero-anim mt-9 pt-7 border-t border-slate-200 grid grid-cols-3 gap-4 sm:gap-6">
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-[#09090B]">
+                <span class="metric-counter" data-target="50" data-decimals="0">50</span>M+
+              </div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5">Views</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-[#09090B]">
+                <span class="metric-counter" data-target="120" data-decimals="0">120</span>+
+              </div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5">Brands</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-gradient">
+                <span class="metric-counter" data-target="4.2" data-decimals="1">4.2</span>x
+              </div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5">ROAS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Background Welcome Video Controls -->
+        <div class="hero-anim self-start lg:self-end flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200 shadow-sm text-xs font-semibold text-[#09090B]">
+          <span class="text-[#4F46E5]">Welcome Reel</span>
+          <button
+            id="heroToggleMuteBtn"
+            type="button"
+            aria-label="Mute or unmute hero welcome video"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-[#4F46E5] transition"
+          >
+            <i data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+            <span>Muted</span>
+          </button>
+          <button
+            id="heroTogglePlayBtn"
+            type="button"
+            aria-label="Play or pause hero welcome video"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-[#4F46E5] transition"
+          >
+            <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+            <span>Pause</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. CATEGORY SHOWCASE & VIDEO PORTFOLIO SECTION (#work)
+       ========================================================= -->
+  <section id="work" class="py-20 px-5 sm:px-8 bg-[#F8FAFC] border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-[#4F46E5] border border-indigo-200">
+          Selected Video Work
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#09090B] mt-3">
+          Crafted to <span class="text-gradient">Stop the Scroll.</span>
+        </h2>
+      </div>
+
+      <!-- Category Cards Grid (Populated dynamically from CATEGORIES & PROJECTS) -->
+      <div id="vpnCategoryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"></div>
+
+      <!-- Expandable Category Video Showcase Panel -->
+      <div id="vpn-works-showcase-panel" class="hidden mt-12 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xl max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+          <div>
+            <span id="vpn-works-panel-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-50 text-[#4F46E5]">
+              Category
+            </span>
+            <h3 id="vpn-works-panel-title" class="font-display text-2xl sm:text-3xl font-bold text-[#09090B] mt-2">
+              Category Videos
+            </h3>
+          </div>
+
+          <button
+            id="close-vpn-works-panel"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+            <span>Close Gallery</span>
+          </button>
+        </div>
+
+        <!-- Gallery Container (Populated per selected category) -->
+        <div id="vpn-video-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL (#videoModal)
+       ========================================================= -->
+  <div
+    id="videoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProjectTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+  >
+    <div class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <button
+        id="closeVideoModal"
+        type="button"
+        aria-label="Close video modal"
+        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/95 text-[#09090B] flex items-center justify-center shadow-md hover:bg-slate-100 transition"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Responsive 16:9 Media Container (Wiped cleanly on every open & close) -->
+      <div id="modalMediaContainer" class="relative aspect-video w-full bg-slate-950"></div>
+
+      <!-- Helpful Local Server Warning when opened via file:// protocol -->
+      <div id="fileProtocolNotice" class="hidden flex-wrap items-center justify-between gap-2 px-6 py-2.5 bg-amber-50 border-b border-amber-200 text-xs text-amber-900">
+        <span>
+          <strong>Tip:</strong> You are viewing via <code class="font-mono">file://</code>. Run through a local server (e.g. VS Code Live Server) if YouTube blocks embeds (Error 153).
+        </span>
+        <a
+          id="modalDirectYoutubeLink"
+          href="https://youtu.be/GVduLuGd_ws?si=ncHJ2ii6g17EWHXn"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-[#4F46E5] underline shrink-0"
+        >
+          Open on YouTube ↗
+        </a>
+      </div>
+
+      <!-- Modal Project Metadata -->
+      <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#4F46E5] uppercase tracking-wider">
+            <span id="modalClientName"></span>
+            <span>•</span>
+            <span id="modalMetricBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-[#7C3AED]"></span>
+          </div>
+          <h3 id="modalProjectTitle" class="font-display text-2xl font-bold text-[#09090B] mt-1"></h3>
+          <p id="modalProjectDesc" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <a
+          href="#contact"
+          id="modalBookSimilarBtn"
+          class="shrink-0 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-brand hover:opacity-95 transition text-center"
+        >
+          Book Similar Shoot
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. SERVICES SECTION (6 SPOTLIGHT HOVER CARDS — 3x2 GRID)
+       ========================================================= -->
+  <section id="services" class="py-20 px-5 sm:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-[#4F46E5] border border-indigo-200">
+          Services
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#09090B] mt-3">
+          Built to <span class="text-gradient">Convert Attention.</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="service-card p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/90 hover:border-indigo-300 hover:shadow-lg transition-all">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-[#4F46E5] flex items-center justify-center mb-4">
+            <i data-lucide="trending-up" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-[#09090B]">Digital Marketing &amp; Paid Ads</h3>
+          <p class="text-sm text-slate-600 mt-2">Data-backed Meta, Google, and YouTube ad campaigns designed to scale ROAS and lower acquisition costs.</p>
+        </div>
+
+        <div class="service-card p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/90 hover:border-indigo-300 hover:shadow-lg transition-all">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-[#4F46E5] flex items-center justify-center mb-4">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-[#09090B]">Influencer Marketing &amp; Brand Collaborations</h3>
+          <p class="text-sm text-slate-600 mt-2">Boost your brand's visibility and reach the right audience through strategic influencer partnerships. We help brands connect with relevant influencers, manage collaborations, and create engaging promotional campaigns that drive awareness and growth.</p>
+        </div>
+
+        <div class="service-card p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/90 hover:border-indigo-300 hover:shadow-lg transition-all">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-[#4F46E5] flex items-center justify-center mb-4">
+            <i data-lucide="clapperboard" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-[#09090B]">Short-Form &amp; Commercial Video</h3>
+          <p class="text-sm text-slate-600 mt-2">High-retention Reels, brand films, and product commercials engineered with fast hooks and crisp pacing.</p>
+        </div>
+
+        <div class="service-card p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/90 hover:border-indigo-300 hover:shadow-lg transition-all">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-[#4F46E5] flex items-center justify-center mb-4">
+            <i data-lucide="camera" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-[#09090B]">Professional Videography &amp; Event Video Editing</h3>
+          <p class="text-sm text-slate-600 mt-2">Macro studio lighting, luxury reflections, and editorial shoots that elevate product desirability.</p>
+        </div>
+
+        <div class="service-card p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/90 hover:border-indigo-300 hover:shadow-lg transition-all">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-[#4F46E5] flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-[#09090B]">AI Video Creation &amp; Production</h3>
+          <p class="text-sm text-slate-600 mt-2">Transform your ideas into stunning visuals with AI-powered video creation. We create engaging AI-generated videos, promotional ads, product videos, and social media content to help brands stand out and connect with their audience.</p>
+        </div>
+
+        <div class="service-card p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/90 hover:border-indigo-300 hover:shadow-lg transition-all">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-[#4F46E5] flex items-center justify-center mb-4">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-[#09090B]">Website &amp; Web App</h3>
+          <p class="text-sm text-slate-600 mt-2">High-converting animated portfolio sites, interactive landing pages, and custom full-stack web applications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. SPLIT-SCREEN ABOUT SECTION WITH PARALLAX PORTRAIT
+       ========================================================= -->
+  <section id="about" class="py-20 px-5 sm:px-8 bg-[#F8FAFC] border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Portrait with Scroll Parallax -->
+      <!-- TODO: Replace portrait URL with VPN Media founder/director photo -->
+      <!-- src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85" -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-white aspect-[4/5]">
+          <img
+            id="aboutPortraitImg"
+            src="./venk.jpg?auto=format&fit=crop&w=900&q=85"
+            alt="VPN Media Founder & Creative Director"
+            loading="lazy"
+            class="w-full h-full object-cover scale-105"
+          />
+        </div>
+      </div>
+
+      <!-- Right Story & Tool Badges -->
+      <div class="lg:col-span-7">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-[#4F46E5] border border-indigo-200">
+          About VPN Media
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#09090B] mt-3">
+          Your Creative Partner for <span class="text-gradient">Digital Growth.</span>
+        </h2>
+        <p class="mt-4 text-base text-slate-600 leading-relaxed max-w-2xl">
+          VPN Media brings creativity, technology, and smart marketing together to help your brand grow online.
+          We craft scroll-stopping videos, run targeted ad campaigns, and partner with trusted creators to reach the right audience.
+          From short-form reels and event shoots to modern AI videos, we handle every step of your visual storytelling.
+          We also build fast, modern websites and web applications designed to turn everyday visitors into loyal customers.
+          Every brand has a unique story, and we tailor every project to match your exact business goals.
+          Our focus is simple: create bold digital experiences that grab attention, build trust, and deliver real results.
+          Let us turn your ideas into powerful visuals and campaigns that move your business forward.
+        </p>
+
+        <div class="mt-8">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-brand shadow-md shadow-indigo-500/20 hover:opacity-95 transition"
+          >
+            Start a Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. BOOK A CALL SECTION (#contact)
+       ========================================================= -->
+  <section id="contact" class="py-20 px-5 sm:px-8 bg-white">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-[#4F46E5] border border-indigo-200">
+          Book a Call
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#09090B] mt-3">
+          Let’s Plan Your <span class="text-gradient">Next Shoot.</span>
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600">
+          Fill out the quick brief below and VPN Media will reach out to schedule your discovery call.
+        </p>
+      </div>
+
+      <div class="bg-[#F8FAFC] rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+        <form id="bookCallForm" novalidate class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Name (Required) -->
+            <div>
+              <label for="nameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                Name *
+              </label>
+              <input
+                id="nameInput"
+                name="name"
+                type="text"
+                placeholder="Your full name"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-[#09090B] placeholder:text-slate-400 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-500/20"
+              />
+              <p id="nameError" class="hidden mt-1.5 text-xs font-medium text-red-600">Please enter your name.</p>
+            </div>
+
+            <!-- Mobile Number (Required) -->
+            <div>
+              <label for="mobileInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                Mobile Number *
+              </label>
+              <input
+                id="mobileInput"
+                name="mobile"
+                type="tel"
+                placeholder="+91 8190944143"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-[#09090B] placeholder:text-slate-400 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-500/20"
+              />
+              <p id="mobileError" class="hidden mt-1.5 text-xs font-medium text-red-600">Please enter a valid mobile number.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Email (Optional) -->
+            <div>
+              <label for="emailInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                Email <span class="text-slate-400 font-normal lowercase">(optional)</span>
+              </label>
+              <input
+                id="emailInput"
+                name="email"
+                type="email"
+                placeholder="you@brand.com"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-[#09090B] placeholder:text-slate-400 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-500/20"
+              />
+              <p id="emailError" class="hidden mt-1.5 text-xs font-medium text-red-600">Please enter a valid email address.</p>
+            </div>
+
+            <!-- Category Dropdown -->
+            <div>
+              <label for="categoryInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                Category *
+              </label>
+              <select
+                id="categoryInput"
+                name="category"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-[#09090B] focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-500/20"
+              >
+                <option value="Digital Marketing & Paid Ads">Digital Marketing &amp; Paid Ads</option>
+                <option value="Influencer Marketing & Brand Collaborations">Influencer Marketing &amp; Brand Collaborations</option>
+                <option value="Short-Form & Commercial Video">Short-Form &amp; Commercial Video</option>
+                <option value="Professional Videography & Event Video Editing">Professional Videography &amp; Event Video Editing</option>
+                <option value="AI Video Creation & Production">AI Video Creation &amp; Production</option>
+                <option value="Website & Web App">Website &amp; Web App</option>
+                <option value="Other Inquiry">Other Inquiry</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Comments (Optional) -->
+          <div>
+            <label for="commentsInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+              Comments <span class="text-slate-400 font-normal lowercase">(optional)</span>
+            </label>
+            <textarea
+              id="commentsInput"
+              name="comments"
+              rows="3"
+              placeholder="Share shoot location, timeline, or campaign goals..."
+              class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-[#09090B] placeholder:text-slate-400 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-500/20"
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            id="callSubmitBtn"
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-gradient-brand shadow-md shadow-indigo-500/25 hover:opacity-95 transition flex items-center justify-center gap-2"
+          >
+            <span id="callSubmitText">Book a Call</span>
+            <span id="callSubmitLoader" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+          </button>
+
+          <!-- Animated Success Confirmation -->
+          <div id="callSuccessMessage" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+            <span>Thank you! Your call request has been received by VPN Media. We will contact you shortly.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. FLOATING OFFICIAL WHATSAPP ACTION BUTTON & FOOTER
+       ========================================================= -->
+  <!-- TODO: Replace 1234567890 with VPN Media's real WhatsApp number (country code + digits, no + or spaces) -->
+  <div class="wa-wrapper fixed bottom-6 right-6 z-40 flex items-center gap-3">
+    <span class="wa-tooltip px-3.5 py-2 rounded-xl bg-[#09090B] text-white text-xs font-semibold shadow-lg whitespace-nowrap">
+      Chat on WhatsApp
+    </span>
+    <a
+      href="https://wa.me/+918190944143?text=Hi%20VPN%20Media,%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project!"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp with VPN Media"
+      class="wa-btn w-14 h-14 rounded-full text-white flex items-center justify-center transition-all duration-200"
+    >
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.356.615 4.656 1.784 6.684L2.56 29.333l6.835-1.792a13.276 13.276 0 0 0 6.609 1.76h.006c7.364 0 13.337-5.973 13.337-13.337 0-3.564-1.388-6.915-3.909-9.436a13.249 13.249 0 0 0-9.405-3.861zm7.805 18.938c-.327.921-1.893 1.761-2.641 1.874-.676.101-1.531.144-2.469-.154-.569-.181-1.299-.422-2.237-.826-3.937-1.7-6.508-5.667-6.705-5.929-.197-.262-1.608-2.139-1.608-4.081s1.018-2.895 1.379-3.29c.361-.394.788-.493 1.05-.493.262 0 .525.003.755.014.242.012.566-.092.886.676.328.788 1.116 2.723 1.214 2.92.098.197.164.427.033.689-.131.263-.197.427-.394.657-.197.23-.414.514-.591.69-.197.197-.402.411-.173.805.23.394 1.022 1.686 2.194 2.731 1.508 1.345 2.78 1.762 3.174 1.959.394.197.624.164.854-.099.23-.262.985-1.149 1.247-1.543.262-.394.525-.328.886-.197.361.131 2.297 1.083 2.691 1.28.394.197.657.295.755.46.098.164.098.952-.229 1.872z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- Clean Footer -->
+  <footer class="bg-[#09090B] text-white py-10 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-16 bg-white rounded-xl px-2 py-1 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+          <img
+            src="./vpn_logo.png"
+            alt="VPN Media Logo"
+            class="w-full h-full object-contain scale-125"
+          />
+        </div>
+        <span class="font-display font-bold text-base tracking-tight text-white">VPN MEDIA</span>
+      </div>
+
+      <div class="flex items-center gap-6 text-xs sm:text-sm text-slate-300">
+        <a href="#work" class="hover:text-white transition">Work</a>
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="#contact" class="hover:text-white transition">Book a Call</a>
+      </div>
+
+      <p class="text-xs text-slate-400">© <span id="copyrightYear"></span> VPN Media. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       8. JAVASCRIPT: PROJECTS DATA, LIGHTBOX MODAL & ANIMATIONS
+       ========================================================= -->
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    (() => {
+      // 1. Initialize Lucide Icons & Copyright Year
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      const yearSpan = document.getElementById('copyrightYear');
+      if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+      // 2. Data-Driven Portfolio Projects Array
+      // Supports type: "youtube" (youtubeEmbedUrl + thumbnail) OR type: "video" (videoSrc + thumbnail)
+      const PROJECTS = [
+        {
+          id: 'jewelry-thodu-thongal-showcase',
+          category: 'Jewellery',
+          serviceOption: 'Jewelry Video',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/bZGvIOf2F6U?si=MIJA-nY24lxh3V-X&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/bZGvIOf2F6U?si=MIJA-nY24lxh3V-X',
+          thumbnail: 'https://img.youtube.com/vi/bZGvIOf2F6U/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/bZGvIOf2F6U/hqdefault.jpg',
+          title: 'Thodu Thongal Traditional Jewellery Reel',
+          client: 'AKS Thangamaaligai',
+          metric: '1.9K+ Views • Traditional Showcase',
+          description: 'Restocked casting thodu and thodu thongal designs starting from 1 gram, styled for traditional looks and festive showcases.',
+        },
+        {
+          id: 'jewelry-cartoon-dollar-collection',
+          category: 'Jewellery',
+          serviceOption: 'Jewelry Video',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/m8fvpxtd5Hc?si=f7MhsRq_owfwkqHC&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/m8fvpxtd5Hc?si=f7MhsRq_owfwkqHC',
+          thumbnail: 'https://img.youtube.com/vi/m8fvpxtd5Hc/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/m8fvpxtd5Hc/hqdefault.jpg',
+          title: '1 Gram Gold Cartoon Dollar Collection',
+          client: 'AKS Thangamaaligai',
+          metric: '1.2K+ Views • 1 Gram Collection',
+          description: 'Playful cartoon-style pendant and dollar designs starting from 1 gram, showcased for AKS Thangamaaligai & Jewels.',
+        },
+        {
+          id: 'jewelry-silver-gifting-coins',
+          category: 'Jewellery',
+          serviceOption: 'Jewelry Video',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/ARPj5r7mNIg?si=-o278y0AXapySKV1&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/ARPj5r7mNIg?si=-o278y0AXapySKV1',
+          thumbnail: 'https://img.youtube.com/vi/ARPj5r7mNIg/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/ARPj5r7mNIg/hqdefault.jpg',
+          title: 'Pure Silver Gifting & Coins Reel',
+          client: 'AKS Thangamaaligai',
+          metric: '1K+ Views • Silver Gifting',
+          description: 'Promotional reel from AKS Thangamaaligai highlighting silver bars and coins starting from 1 gram as a meaningful wedding and gifting alternative.',
+        },
+        {
+          id: 'food-red-chilli-chicken',
+          category: 'Food',
+          serviceOption: 'Food & Restaurant',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/LVFwHJDbVzQ?si=42eMk_jPBAHHXFjg&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/LVFwHJDbVzQ?si=42eMk_jPBAHHXFjg',
+          thumbnail: 'https://img.youtube.com/vi/LVFwHJDbVzQ/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/LVFwHJDbVzQ/hqdefault.jpg',
+          title: 'Red Chilli Chicken Foodie Showcase',
+          client: 'Sri Bagavathi Mess Thiruvarur',
+          metric: '1.3K+ Views • Food Reel',
+          description: 'Mouth-watering boneless Red Chilli Chicken spotlight featuring bold masala flavor, sizzling tosses, and authentic mess tasting moments.',
+        },
+        {
+          id: 'food-rj-vigneshkanth-review',
+          category: 'Food',
+          serviceOption: 'Food & Restaurant',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/Wqdh6hHYtUk?si=Wqhwz7aw0IcEfmwI&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/Wqdh6hHYtUk?si=Wqhwz7aw0IcEfmwI',
+          thumbnail: 'https://img.youtube.com/vi/Wqdh6hHYtUk/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/Wqdh6hHYtUk/hqdefault.jpg',
+          title: 'RJ Vigneshkanth Food Review Reel',
+          client: 'Sri Bagavathi Mess Thiruvarur',
+          metric: '4.8K+ Views • Celebrity Feature',
+          description: 'Creator food review spotlight featuring RJ Vigneshkanth tasting fish meals, kuzhambu, fish fry, and signature mess dishes.',
+        },
+        {
+          id: 'food-pichi-potta-chicken',
+          category: 'Food',
+          serviceOption: 'Food & Restaurant',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/dz46r9USTd4?si=WerveZgtkF2aUasU&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/dz46r9USTd4?si=WerveZgtkF2aUasU',
+          thumbnail: 'https://img.youtube.com/vi/dz46r9USTd4/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/dz46r9USTd4/hqdefault.jpg',
+          title: 'Pichi Potta Chicken Lunch Reel',
+          client: 'Sri Bagavathi Mess Thiruvarur',
+          metric: '1.1K+ Views • Mess Special',
+          description: 'Tawa-tossed Pichi Potta Chicken paired with banana-leaf lunch meals and non-veg sides at Sri Bagavathi Mess in Thiruvarur.',
+        },
+        {
+          id: 'food-salsa-paneer-gowri-krishnas',
+          category: 'Food',
+          serviceOption: 'Food & Restaurant',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/1b7gfW9Zq1M?si=AflWP015q9WIi3Z2&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/1b7gfW9Zq1M?si=AflWP015q9WIi3Z2',
+          thumbnail: 'https://img.youtube.com/vi/1b7gfW9Zq1M/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/1b7gfW9Zq1M/hqdefault.jpg',
+          title: 'Salsa Paneer Pure Veg Reel',
+          client: "Gowri Krishna's Restaurant",
+          metric: '4K+ Views • Pure Veg Spot',
+          description: "Cheesy, spicy Salsa Paneer tasting reel from Gowri Krishna's Pure Veg Restaurant on the Thiruvarur Nagai Bypass.",
+        },
+        {
+          id: 'bikes-ca-honda-student-scheme',
+          category: 'Bikes',
+          serviceOption: 'Bikes & Auto',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/Es_IV4JXSfs?si=upetsLfw7rgAcDNy&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/Es_IV4JXSfs?si=upetsLfw7rgAcDNy',
+          thumbnail: 'https://img.youtube.com/vi/Es_IV4JXSfs/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/Es_IV4JXSfs/hqdefault.jpg',
+          title: 'College Student Scheme & Two-Wheeler Offer Reel',
+          client: 'CA Honda Thiruvarur',
+          metric: '1.8K+ Views • Dealership Campaign',
+          description: 'Promotional reel for CA Honda showcasing two-wheeler models, student EMI highlights, and showroom offers across Thiruvarur.',
+        },
+        {
+          id: 'bikes-ca-honda-activa-harvest-offer',
+          category: 'Bikes',
+          serviceOption: 'Bikes & Auto',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/f6agZEuN9YY?si=KE6MyX6zix6iUA5u&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/f6agZEuN9YY?si=KE6MyX6zix6iUA5u',
+          thumbnail: 'https://img.youtube.com/vi/f6agZEuN9YY/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/f6agZEuN9YY/hqdefault.jpg',
+          title: 'Honda Activa Low Down Payment & Harvest Offer Reel',
+          client: 'CA Honda Thiruvarur',
+          metric: '3.2K+ Views • Commercial Promo',
+          description: 'Story-driven promotional reel for CA Honda Thiruvarur highlighting Honda Activa low initial payment and seasonal cashback offers.',
+        },
+        {
+          id: 'mobile-aaral-mobiles-zero-cost-emi',
+          category: 'Mobile',
+          serviceOption: 'Mobile & Retail',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/CVSWnwUxdNM?si=QIENGFZs8I1Pn7Bs&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/CVSWnwUxdNM?si=QIENGFZs8I1Pn7Bs',
+          thumbnail: 'https://img.youtube.com/vi/CVSWnwUxdNM/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/CVSWnwUxdNM/hqdefault.jpg',
+          title: 'Zero Cost EMI Smartphone Offer Reel',
+          client: 'Aaral Mobiles',
+          metric: '1.5K+ Views • Retail Promo',
+          description: 'Promotional reel for Aaral Mobiles in Thiruvarur highlighting zero-cost EMI options, smartphone deals, and limited-period store offers.',
+        },
+        {
+          id: 'mobile-aaral-mobiles-aadi-sale',
+          category: 'Mobile',
+          serviceOption: 'Mobile & Retail',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/XOdgUybwIr0?si=Iy5Cm2FfeLgbYNp5&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/XOdgUybwIr0?si=Iy5Cm2FfeLgbYNp5',
+          thumbnail: 'https://img.youtube.com/vi/XOdgUybwIr0/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/XOdgUybwIr0/hqdefault.jpg',
+          title: 'Aadi Sale Smartphone & Free Gift Reel',
+          client: 'Aaral Mobiles',
+          metric: '1.3K+ Views • Seasonal Campaign',
+          description: 'Seasonal campaign reel for Aaral Mobiles in Thiruvarur and Nachiyar Kovil showcasing smartphone bundles, free neckband and airbuds offers, exchange deals, and service highlights.',
+        },
+        {
+          id: 'mobile-aaral-mobiles-emi-thiruvizha',
+          category: 'Mobile',
+          serviceOption: 'Mobile & Retail',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/d_UZk_hC3qk?si=5aVxQ7QiBKrP24vn&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/d_UZk_hC3qk?si=5aVxQ7QiBKrP24vn',
+          thumbnail: 'https://img.youtube.com/vi/d_UZk_hC3qk/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/d_UZk_hC3qk/hqdefault.jpg',
+          title: 'EMI Thiruvizha Smartphone & Offer Reel',
+          client: 'Aaral Mobiles',
+          metric: '1.1K+ Views • Festive Campaign',
+          description: 'Festive campaign reel for Aaral Mobiles in Thiruvarur and Nachiyarkovil showcasing 0% interest EMI deals, exchange offers, freebies, and multi-brand smartphones.',
+        },
+        {
+          id: 'mobile-aaral-mobiles-bajaj-emi-thiruvizha',
+          category: 'Mobile',
+          serviceOption: 'Mobile & Retail',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/Gcp6o-Jgkd8?si=w6hT7nnZ6orBRuxF&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/Gcp6o-Jgkd8?si=w6hT7nnZ6orBRuxF',
+          thumbnail: 'https://img.youtube.com/vi/Gcp6o-Jgkd8/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/Gcp6o-Jgkd8/hqdefault.jpg',
+          title: 'Bajaj EMI Thiruvizha Triple Zero Offer Reel',
+          client: 'Aaral Mobiles',
+          metric: '1.2K+ Views • Festival Promo',
+          description: 'Promotional reel for Aaral Mobiles in Thiruvarur highlighting Triple Zero Bajaj EMI offers, smartphone stock, and festival store deals.',
+        },
+        {
+          id: 'mobile-aaral-mobiles-3rd-anniversary-sale',
+          category: 'Mobile',
+          serviceOption: 'Mobile & Retail',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/MK55q01jreM?si=FU880M4Pj4n4Gy21&autoplay=1&rel=0',
+          watchUrl: 'https://youtube.com/shorts/MK55q01jreM?si=FU880M4Pj4n4Gy21',
+          thumbnail: 'https://img.youtube.com/vi/MK55q01jreM/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/MK55q01jreM/hqdefault.jpg',
+          title: '3rd Anniversary Bajaj EMI & Free Gifts Reel',
+          client: 'Aaral Mobiles',
+          metric: '2.1K+ Views • Anniversary Promo',
+          description: 'Promotional skit reel for Aaral Mobiles in Thiruvarur and Natchiyarkovil highlighting 3rd anniversary Bajaj Finance EMI offers, zero interest, and gift giveaways.',
+        },
+        {
+          id: 'wedding-album-highlight',
+          category: 'Wedding Album',
+          serviceOption: 'Wedding Album',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/BCY4BNxYy0o?si=CEqQFs25-fBrXJBA&autoplay=1&rel=0',
+          watchUrl: 'https://youtu.be/BCY4BNxYy0o?si=CEqQFs25-fBrXJBA',
+          thumbnail: 'https://img.youtube.com/vi/BCY4BNxYy0o/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/BCY4BNxYy0o/hqdefault.jpg',
+          title: 'Wedding Album Visual Film',
+          client: 'VPN Media Weddings',
+          metric: 'Featured Film • Wedding Album',
+          description: 'Emotional storytelling, candid moments, and cinematic transitions crafted for wedding albums and celebration films.',
+        },
+        {
+          id: 'wedding-album-session-reel',
+          category: 'Wedding Album',
+          serviceOption: 'Wedding Album',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/Of9O0UR6_CQ?si=M2BCIMajLfgzuuV2&autoplay=1&rel=0',
+          watchUrl: 'https://youtu.be/Of9O0UR6_CQ?si=M2BCIMajLfgzuuV2',
+          thumbnail: 'https://img.youtube.com/vi/Of9O0UR6_CQ/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/Of9O0UR6_CQ/hqdefault.jpg',
+          title: 'Wedding Album Visual Cut',
+          client: 'VPN Media Weddings',
+          metric: 'Featured Film • Wedding Album',
+          description: 'Emotional storytelling, candid moments, and smooth pacing crafted for wedding albums and celebration films.',
+        },
+        {
+          id: 'albums-visual-showcase',
+          category: 'albums',
+          serviceOption: 'Albums & Visuals',
+          type: 'youtube',
+          youtubeEmbedUrl: 'https://www.youtube.com/embed/lPpKKqVshaQ?si=nRUr4wkAQEeGfwcw&autoplay=1&rel=0',
+          watchUrl: 'https://youtu.be/lPpKKqVshaQ?si=nRUr4wkAQEeGfwcw',
+          thumbnail: 'https://img.youtube.com/vi/lPpKKqVshaQ/maxresdefault.jpg',
+          fallbackThumbnail: 'https://img.youtube.com/vi/lPpKKqVshaQ/hqdefault.jpg',
+          title: 'Album Visual Showcase',
+          client: 'VPN Media Albums',
+          metric: 'Featured Release • Highlight',
+          description: 'Curated visual storytelling and rhythm-driven cuts built for music releases and album showcases.',
+        }
+      ];
+
+      // 3. Category Cards & Expandable Showcase Panel (One Video Playing at a Time)
+      const CATEGORIES = [
+        {
+          key: 'Jewellery',
+          label: 'Jewellery',
+          subtitle: 'Gold, bridal & traditional reels',
+          icon: 'gem',
+          image: './jewellery.jpg',
+        },
+        {
+          key: 'Food',
+          label: 'Food',
+          subtitle: 'Restaurants, reviews & foodie cuts',
+          icon: 'utensils',
+          image: './food.jpg',
+        },
+        {
+          key: 'Bikes',
+          label: 'Bikes',
+          subtitle: 'Two-wheeler promos & showroom reels',
+          icon: 'bike',
+          image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          key: 'Mobile',
+          label: 'Mobiles',
+          subtitle: 'Smartphone launches & retail offers',
+          icon: 'smartphone',
+          image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80',
+        },
+        {
+          key: 'Wedding Album',
+          label: 'Wedding Album',
+          subtitle: 'Cinematic wedding films & highlights',
+          icon: 'heart',
+          image: './wedding.jpg',
+        },
+        {
+          key: 'albums',
+          label: 'Album Songs',
+          subtitle: 'Music videos & visual cuts',
+          icon: 'disc-3',
+          image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80',
+        },
+      ];
+
+      const categoryCardsGrid = document.getElementById('vpnCategoryCardsGrid');
+      const panel = document.getElementById('vpn-works-showcase-panel');
+      const panelBadge = document.getElementById('vpn-works-panel-badge');
+      const panelTitle = document.getElementById('vpn-works-panel-title');
+      const videoGallery = document.getElementById('vpn-video-gallery');
+      const closePanelBtn = document.getElementById('close-vpn-works-panel');
+
+      let galleryPlayers = [];
+      let pendingGalleryInit = null;
+      let ytApiReady = Boolean(window.YT && typeof window.YT.Player === 'function');
+
+      function extractYouTubeId(rawUrl) {
+        if (!rawUrl) return '';
+        const match = rawUrl.match(
+          /(?:youtube\.com\/(?:embed\/|shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+        );
+        return match ? match[1] : '';
+      }
+
+      function toEmbedUrl(rawUrl) {
+        if (!rawUrl) return '';
+        const clean = rawUrl
+          .replace(/([?&])autoplay=1(&|$)/, (_, p1, p2) => (p2 ? p1 : ''))
+          .replace(/[?&]$/, '');
+        const sep = clean.includes('?') ? '&' : '?';
+        const originParam =
+          window.location.origin && window.location.origin.startsWith('http')
+            ? `&origin=${encodeURIComponent(window.location.origin)}`
+            : '';
+        return `${clean}${sep}enablejsapi=1${originParam}`;
+      }
+
+      function pauseOtherPlayers(activePlayer) {
+        galleryPlayers.forEach((player) => {
+          if (!player || player === activePlayer) return;
+          try {
+            if (typeof player.pauseVideo === 'function') {
+              player.pauseVideo();
+            }
+          } catch (_) {
+            // Ignore unready player errors
+          }
+        });
+      }
+
+      function destroyGalleryPlayers() {
+        pendingGalleryInit = null;
+        galleryPlayers.forEach((player) => {
+          try {
+            if (player && typeof player.destroy === 'function') {
+              player.destroy();
+            }
+          } catch (_) {
+            // Ignore cleanup errors
+          }
+        });
+        galleryPlayers = [];
+      }
+
+      function initGalleryPlayers(items, prefix) {
+        destroyGalleryPlayers();
+
+        const setup = () => {
+          if (!window.YT || typeof window.YT.Player !== 'function') return;
+
+          items.forEach((item, idx) => {
+            const elementId = `${prefix}-${idx + 1}`;
+            const videoId = extractYouTubeId(item.youtubeEmbedUrl || item.watchUrl);
+            const targetEl = document.getElementById(elementId);
+            if (!targetEl || !videoId) return;
+
+            const player = new window.YT.Player(elementId, {
+              videoId,
+              playerVars: {
+                rel: 0,
+                playsinline: 1,
+                enablejsapi: 1,
+                origin:
+                  window.location.origin && window.location.origin.startsWith('http')
+                    ? window.location.origin
+                    : undefined,
+              },
+              events: {
+                onStateChange: (event) => {
+                  if (window.YT && event.data === window.YT.PlayerState.PLAYING) {
+                    pauseOtherPlayers(player);
+                  }
+                },
+              },
+            });
+
+            galleryPlayers.push(player);
+          });
+        };
+
+        if (ytApiReady && window.YT && typeof window.YT.Player === 'function') {
+          setup();
+        } else {
+          pendingGalleryInit = setup;
+        }
+      }
+
+      const previousOnYouTubeIframeAPIReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        ytApiReady = true;
+        if (typeof previousOnYouTubeIframeAPIReady === 'function') {
+          previousOnYouTubeIframeAPIReady();
+        }
+        if (typeof pendingGalleryInit === 'function') {
+          const fn = pendingGalleryInit;
+          pendingGalleryInit = null;
+          fn();
+        }
+      };
+
+      function renderCategoryCards() {
+        if (!categoryCardsGrid) return;
+
+        categoryCardsGrid.innerHTML = CATEGORIES.map((cat) => {
+          const count = PROJECTS.filter((p) => p.category === cat.key).length;
+          return `
+            <button
+              type="button"
+              data-category-key="${cat.key}"
+              class="vpn-category-card group text-left bg-white rounded-2xl border border-slate-200/90 hover:border-[#4F46E5]/50 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
+            >
+              <div class="h-56 w-full bg-slate-900 overflow-hidden relative">
+                <img
+                  src="${cat.image}"
+                  alt="${cat.label} Showcase"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-[#4F46E5] shadow-xs">
+                  <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+                  <span>${count} ${count === 1 ? 'Video' : 'Videos'}</span>
+                </span>
+              </div>
+              <div class="p-6 flex items-center justify-between gap-4 bg-white">
+                <div>
+                  <h3 class="text-xl font-bold text-[#09090B] group-hover:text-[#4F46E5] transition-colors">${cat.label}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">${cat.subtitle}</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-[#4F46E5] group-hover:translate-x-1 transition-transform">
+                  <span>View</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        window.lucide?.createIcons();
+      }
+
+      function stopAllPanelVideos() {
+        destroyGalleryPlayers();
+        if (!panel) return;
+        panel.querySelectorAll('video').forEach((vid) => vid.pause());
+        if (videoGallery) videoGallery.innerHTML = '';
+      }
+
+      function openCategoryShowcase(categoryKey) {
+        const catMeta = CATEGORIES.find((c) => c.key === categoryKey);
+        const items = PROJECTS.filter((p) => p.category === categoryKey);
+        if (!catMeta || !panel || !videoGallery) return;
+
+        stopAllPanelVideos();
+
+        const slug = categoryKey.toLowerCase().replace(/\s+/g, '-');
+        const playerPrefix = `vpn-yt-player-${slug}`;
+
+        videoGallery.innerHTML = items
+          .map(
+            (item, idx) => `
+            <div class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50 flex flex-col">
+              <div class="aspect-[9/16] bg-black">
+                <iframe
+                  id="${playerPrefix}-${idx + 1}"
+                  class="w-full h-full border-0"
+                  src="${toEmbedUrl(item.youtubeEmbedUrl)}"
+                  title="${item.title}"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="p-4 flex flex-col justify-between flex-1">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED]">${item.client}</span>
+                  <h4 class="font-bold text-[#09090B] text-sm mt-0.5">${item.title}</h4>
+                  <p class="text-xs text-slate-500 mt-1">${item.description}</p>
+                </div>
+                <a
+                  href="${item.watchUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-[#4F46E5] hover:underline mt-3"
+                >
+                  <span>Watch on YouTube</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        if (panelBadge) panelBadge.textContent = catMeta.label;
+        if (panelTitle) panelTitle.textContent = `${catMeta.label} Showcase`;
+
+        panel.classList.remove('hidden');
+        window.lucide?.createIcons();
+        initGalleryPlayers(items, playerPrefix);
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      categoryCardsGrid?.addEventListener('click', (e) => {
+        const card = e.target.closest('.vpn-category-card');
+        if (!card) return;
+        openCategoryShowcase(card.dataset.categoryKey);
+      });
+
+      closePanelBtn?.addEventListener('click', () => {
+        if (!panel) return;
+        panel.classList.add('hidden');
+        stopAllPanelVideos();
+      });
+
+      renderCategoryCards();
+
+      // 4. Lightbox Modal (#videoModal) with Event Delegation
+      const videoModal = document.getElementById('videoModal');
+      const closeVideoModalBtn = document.getElementById('closeVideoModal');
+      const modalMediaContainer = document.getElementById('modalMediaContainer');
+      const fileProtocolNotice = document.getElementById('fileProtocolNotice');
+      const modalDirectYoutubeLink = document.getElementById('modalDirectYoutubeLink');
+      const modalClientName = document.getElementById('modalClientName');
+      const modalMetricBadge = document.getElementById('modalMetricBadge');
+      const modalProjectTitle = document.getElementById('modalProjectTitle');
+      const modalProjectDesc = document.getElementById('modalProjectDesc');
+      const modalBookSimilarBtn = document.getElementById('modalBookSimilarBtn');
+      const categoryInput = document.getElementById('categoryInput');
+
+      let activeModalProject = null;
+
+      function clearModalMedia() {
+        if (!modalMediaContainer) return;
+        const activeVideo = modalMediaContainer.querySelector('video');
+        if (activeVideo) {
+          activeVideo.pause();
+          activeVideo.removeAttribute('src');
+          activeVideo.load();
+        }
+        modalMediaContainer.innerHTML = '';
+      }
+
+      function openProjectModal(project) {
+        if (!project || !videoModal || !modalMediaContainer) return;
+        activeModalProject = project;
+
+        // Wipe container completely before injecting fresh iframe or video
+        clearModalMedia();
+
+        modalClientName.textContent = project.client;
+        modalMetricBadge.textContent = project.metric;
+        modalProjectTitle.textContent = project.title;
+        modalProjectDesc.textContent = project.description;
+
+        if (project.type === 'youtube') {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'w-full h-full border-0';
+          iframe.src = project.youtubeEmbedUrl;
+          iframe.title = 'YouTube video player';
+          iframe.setAttribute('frameborder', '0');
+          iframe.setAttribute(
+            'allow',
+            'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+          );
+          iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          iframe.setAttribute('allowfullscreen', '');
+          modalMediaContainer.appendChild(iframe);
+
+          // Show helpful tip if opened directly via file:// protocol
+          if (window.location.protocol === 'file:' && fileProtocolNotice) {
+            fileProtocolNotice.classList.remove('hidden');
+            fileProtocolNotice.classList.add('flex');
+            if (modalDirectYoutubeLink && project.watchUrl) {
+              modalDirectYoutubeLink.href = project.watchUrl;
+            }
+          } else if (fileProtocolNotice) {
+            fileProtocolNotice.classList.add('hidden');
+            fileProtocolNotice.classList.remove('flex');
+          }
+        } else {
+          if (fileProtocolNotice) {
+            fileProtocolNotice.classList.add('hidden');
+            fileProtocolNotice.classList.remove('flex');
+          }
+
+          const video = document.createElement('video');
+          video.className = 'w-full h-full object-contain bg-black';
+          video.controls = true;
+          video.autoplay = true;
+          video.playsInline = true;
+          video.poster = project.thumbnail;
+          video.src = project.videoSrc;
+
+          video.addEventListener('error', () => {
+            if (project.fallbackVideoSrc && video.dataset.fallbackUsed !== 'true') {
+              video.dataset.fallbackUsed = 'true';
+              video.src = project.fallbackVideoSrc;
+              video.play().catch(() => {});
+            }
+          });
+
+          modalMediaContainer.appendChild(video);
+          video.play().catch(() => {});
+        }
+
+        videoModal.classList.remove('hidden');
+        videoModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        clearModalMedia();
+        if (videoModal) {
+          videoModal.classList.add('hidden');
+          videoModal.classList.remove('flex');
+        }
+        document.body.style.overflow = '';
+      }
+
+      // Hero "Watch Showreel" CTA opens modal with YouTube showreel
+      const showreelBtn = document.getElementById('watchShowreelBtn');
+      if (showreelBtn) {
+        showreelBtn.onclick = function (event) {
+          event.preventDefault();
+          const project = {
+            id: 'vpn-media-showreel',
+            category: 'Showreel',
+            serviceOption: 'Wedding Album',
+            type: 'youtube',
+            youtubeEmbedUrl: 'https://www.youtube.com/embed/BCY4BNxYy0o?rel=0',
+            watchUrl: 'https://www.youtube.com/watch?v=BCY4BNxYy0o',
+            thumbnail: 'https://img.youtube.com/vi/BCY4BNxYy0o/maxresdefault.jpg',
+            fallbackThumbnail: 'https://img.youtube.com/vi/BCY4BNxYy0o/hqdefault.jpg',
+            title: 'ARUNKUMAR & ARCHATHA | WEDDING TEASER | 2025',
+            client: 'MV STUDIO',
+            metric: 'Featured Showreel • Wedding Teaser',
+            description: 'Wedding teaser and visual storytelling showcase featuring ceremony highlights, couple moments, and celebration cuts.'
+          };
+
+          if (typeof openProjectModal === 'function') {
+            openProjectModal(project);
+          }
+        };
+      }
+
+      closeVideoModalBtn?.addEventListener('click', closeModal);
+
+      videoModal?.addEventListener('click', (e) => {
+        if (e.target === videoModal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && videoModal && !videoModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      modalBookSimilarBtn?.addEventListener('click', () => {
+        const optionValue = activeModalProject?.serviceOption;
+        if (optionValue && categoryInput) {
+          const exists = Array.from(categoryInput.options).some((o) => o.value === optionValue);
+          if (exists) categoryInput.value = optionValue;
+        }
+        closeModal();
+      });
+
+      // 5. Hero Background Welcome Video Controls
+      const heroBgVideo = document.getElementById('heroBgVideo');
+      const heroToggleMuteBtn = document.getElementById('heroToggleMuteBtn');
+      const heroTogglePlayBtn = document.getElementById('heroTogglePlayBtn');
+
+      heroToggleMuteBtn?.addEventListener('click', () => {
+        if (!heroBgVideo) return;
+        heroBgVideo.muted = !heroBgVideo.muted;
+        heroToggleMuteBtn.innerHTML = heroBgVideo.muted
+          ? '<i data-lucide="volume-x" class="w-3.5 h-3.5"></i><span>Muted</span>'
+          : '<i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>Sound On</span>';
+        window.lucide?.createIcons();
+      });
+
+      heroTogglePlayBtn?.addEventListener('click', () => {
+        if (!heroBgVideo) return;
+        if (heroBgVideo.paused) {
+          heroBgVideo.play().catch(() => {});
+          heroTogglePlayBtn.innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Pause</span>';
+        } else {
+          heroBgVideo.pause();
+          heroTogglePlayBtn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i><span>Play</span>';
+        }
+        window.lucide?.createIcons();
+      });
+
+      // 6. Mobile Drawer & Service Card Spotlight Hover
+      const mobileToggle = document.getElementById('mobileMenuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileIcon = document.getElementById('mobileMenuIcon');
+
+      mobileToggle?.addEventListener('click', () => {
+        const isClosed = mobileDrawer.classList.toggle('hidden');
+        mobileToggle.setAttribute('aria-expanded', String(!isClosed));
+        if (mobileIcon) mobileIcon.textContent = isClosed ? '☰' : '✕';
+      });
+
+      document.querySelectorAll('.drawer-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer?.classList.add('hidden');
+          mobileToggle?.setAttribute('aria-expanded', 'false');
+          if (mobileIcon) mobileIcon.textContent = '☰';
+        });
+      });
+
+      document.querySelectorAll('.service-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 7. Book a Call Form Validation & Confirmation
+      const callForm = document.getElementById('bookCallForm');
+      const nameInput = document.getElementById('nameInput');
+      const mobileInput = document.getElementById('mobileInput');
+      const emailInput = document.getElementById('emailInput');
+      const nameError = document.getElementById('nameError');
+      const mobileError = document.getElementById('mobileError');
+      const emailError = document.getElementById('emailError');
+      const callSubmitBtn = document.getElementById('callSubmitBtn');
+      const callSubmitText = document.getElementById('callSubmitText');
+      const callSubmitLoader = document.getElementById('callSubmitLoader');
+      const callSuccessMessage = document.getElementById('callSuccessMessage');
+
+      callForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        callSuccessMessage?.classList.add('hidden');
+
+        const nameVal = nameInput.value.trim();
+        const mobileDigits = mobileInput.value.replace(/\D/g, '');
+        const emailVal = emailInput.value.trim();
+
+        let isValid = true;
+
+        if (!nameVal) {
+          nameError.classList.remove('hidden');
+          isValid = false;
+        } else {
+          nameError.classList.add('hidden');
+        }
+
+        if (mobileDigits.length < 7) {
+          mobileError.classList.remove('hidden');
+          isValid = false;
+        } else {
+          mobileError.classList.add('hidden');
+        }
+
+        if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          emailError.classList.remove('hidden');
+          isValid = false;
+        } else {
+          emailError.classList.add('hidden');
+        }
+
+        if (!isValid) return;
+
+        callSubmitBtn.disabled = true;
+        callSubmitText.textContent = 'Sending...';
+        callSubmitLoader.classList.remove('hidden');
+
+        // TODO: Connect Formspree, EmailJS, or your webhook endpoint here
+        const mobileVal = mobileInput.value.trim();
+        const categoryVal = document.getElementById('categoryInput')?.value || 'General Inquiry';
+        const commentsVal = document.getElementById('commentsInput')?.value.trim() || '';
+
+        const whatsappNumber = '918190944143'; // digits + country code only, no '+'
+        const lines = [
+          '*New Call Request — VPN Media*',
+          '',
+          `*Name:* ${nameVal}`,
+          `*Mobile:* ${mobileVal}`,
+          emailVal ? `*Email:* ${emailVal}` : null,
+          `*Category:* ${categoryVal}`,
+          commentsVal ? `*Comments:* ${commentsVal}` : null,
+        ].filter(Boolean);
+
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+        setTimeout(() => {
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+          callSubmitBtn.disabled = false;
+          callSubmitText.textContent = 'Book a Call';
+          callSubmitLoader.classList.add('hidden');
+          callSuccessMessage.classList.remove('hidden');
+          callForm.reset();
+        }, 400);
+      });
+
+      // 8. GSAP & ScrollTrigger Animations
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.fromTo(
+          '.hero-anim',
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+
+        // Animated Hero Metrics Counter
+        document.querySelectorAll('.metric-counter').forEach((counterEl) => {
+          const target = parseFloat(counterEl.dataset.target || '0');
+          const decimals = parseInt(counterEl.dataset.decimals || '0', 10);
+          const state = { val: 0 };
+          gsap.to(state, {
+            val: target,
+            duration: 1.6,
+            delay: 0.3,
+            ease: 'power2.out',
+            onUpdate: () => {
+              counterEl.textContent = state.val.toFixed(decimals);
+            },
+          });
+        });
+
+        gsap.fromTo(
+          '.service-card',
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '#services',
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+
+        gsap.to('#aboutPortraitImg', {
+          yPercent: -8,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#about',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
