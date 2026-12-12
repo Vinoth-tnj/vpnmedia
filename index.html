@@ -680,28 +680,95 @@
     </a>
   </div>
 
-  <!-- Clean Footer -->
-  <footer class="bg-[#09090B] text-white py-10 px-5 sm:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="h-10 w-16 bg-white rounded-xl px-2 py-1 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
-          <img
-            src="./vpn_logo.png"
-            alt="VPN Media Logo"
-            class="w-full h-full object-contain scale-125"
-          />
+  <!-- =========================================================
+       FOOTER SECTION (#footer)
+       ========================================================= -->
+  <footer id="footer" class="bg-[#09090B] text-white border-t border-slate-800 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/90">
+
+        <!-- Brand Wordmark & Summary -->
+        <div class="lg:col-span-1">
+          <div class="mb-4">
+            <a href="#top" class="inline-block focus:outline-none">
+              <span class="block font-display text-2xl font-bold tracking-tight uppercase leading-none">
+                <span class="text-white">VPN</span>
+                <span class="text-gradient">MEDIA</span>
+              </span>
+              <span class="block text-[10px] font-bold tracking-[0.22em] text-slate-400 uppercase mt-1.5">
+                VISUALS THAT <span class="text-[#7C3AED]">SELL</span> • GROWTH THAT <span class="text-[#7C3AED]">SCALES</span>
+              </span>
+            </a>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Your creative partner for high-retention reels, commercial shoots, wedding films, AI video production, paid ads, and web experiences.
+          </p>
         </div>
-        <span class="font-display font-bold text-base tracking-tight text-white">VPN MEDIA</span>
+
+        <!-- Core Services -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white mb-4 uppercase tracking-wider">Core Services</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="#services" class="hover:text-white transition-colors">Digital Marketing &amp; Paid Ads</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Influencer Marketing &amp; Collaborations</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Short-Form &amp; Commercial Video</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Videography &amp; Event Editing</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">AI Video Creation &amp; Websites</a></li>
+          </ul>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white mb-4 uppercase tracking-wider">Navigation</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="#work" class="hover:text-white transition-colors">Selected Video Work</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">About VPN Media</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Book a Call</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Support -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white mb-4 uppercase tracking-wider">Contact &amp; Support</h4>
+          <ul class="space-y-3 text-xs text-slate-400">
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-[#7C3AED] shrink-0"></i>
+              <a href="tel:+918190944143" class="hover:text-white transition-colors">+91 8190944143</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="#25D366"
+                aria-hidden="true"
+                class="w-4 h-4 shrink-0"
+              >
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.93 11.93 0 0 0 5.85 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.41ZM12.07 21.84h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.69.97.99-3.6-.24-.37a9.84 9.84 0 0 1-1.51-5.27c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.99c0 5.44-4.43 9.87-9.87 9.87Zm5.41-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+              </svg>
+              <a
+                href="https://wa.me/918190944143?text=Hi%20VPN%20Media,%20I%20would%20like%20to%20discuss%20a%20project!"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-white transition-colors"
+              >
+                WhatsApp Direct
+              </a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#7C3AED] shrink-0"></i>
+              <span>Thiruvarur, Tamilnadu, India</span>
+            </li>
+          </ul>
+        </div>
+
       </div>
 
-      <div class="flex items-center gap-6 text-xs sm:text-sm text-slate-300">
-        <a href="#work" class="hover:text-white transition">Work</a>
-        <a href="#services" class="hover:text-white transition">Services</a>
-        <a href="#about" class="hover:text-white transition">About</a>
-        <a href="#contact" class="hover:text-white transition">Book a Call</a>
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+        <p>&copy; <span id="copyrightYear"></span> VPN Media. All rights reserved.</p>
+        <p>Visuals That <span class="text-[#7C3AED]">Sell</span> • Growth That <span class="text-[#7C3AED]">Scales</span></p>
       </div>
-
-      <p class="text-xs text-slate-400">© <span id="copyrightYear"></span> VPN Media. All rights reserved.</p>
     </div>
   </footer>
 
